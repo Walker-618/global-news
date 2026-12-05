@@ -1,0 +1,3426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全球AI·科技·财经动态</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro SC", "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    line-height: 1.5;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  :root {
+    --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px;
+    --color-accent: #0071e3;
+    --color-border: #e5e5ea;
+    --color-text: #1d1d1f;
+    --color-muted: #86868b;
+    --color-bg: #f5f5f7;
+    --color-surface: #ffffff;
+    --color-tag-ai: #7c3aed;
+    --color-tag-tech: #0891b2;
+    --color-tag-finance: #059669;
+    --color-tag-video: #e11d48;
+    --max-width: 1440px;
+    --header-h: 52px;
+  }
+
+  .header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(29,29,31,0.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .header-inner {
+    max-width: var(--max-width); margin: 0 auto; padding: 0 32px;
+    height: var(--header-h); display: flex; align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 8px; color: #fff;
+    font-weight: 700; font-size: 15px; white-space: nowrap;
+    letter-spacing: -0.2px;
+  }
+  .logo-icon {
+    width: 26px; height: 26px; border-radius: 6px;
+    background: linear-gradient(135deg, #0071e3, #7c3aed);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: #fff; flex-shrink: 0;
+  }
+  .header-date {
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.6); font-size: 12px; font-weight: 400;
+    letter-spacing: 0.2px;
+  }
+  .header-date .dot { opacity: 0.3; }
+  .header-date .lunar { color: rgba(255,255,255,0.4); }
+
+  .container { max-width: var(--max-width); margin: 0 auto; padding: 20px 32px 60px; }
+
+  /* Featured */
+  .featured-section { margin-bottom: 20px; }
+  .featured-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
+  .featured-card {
+    background: var(--color-surface); border-radius: var(--radius-md);
+    overflow: hidden; cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .featured-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+  .featured-card-thumb {
+    width: 100%; aspect-ratio: 16/12;
+    display: flex; align-items: flex-end; padding: 12px;
+    position: relative;
+  }
+  .featured-card-thumb::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,0.7) 0%, transparent 50%);
+  }
+  .featured-card-tag {
+    position: relative; z-index: 1;
+    padding: 3px 10px; border-radius: 10px; font-size: 10px; font-weight: 600;
+    color: #fff; background: rgba(255,255,255,0.2); backdrop-filter: blur(4px);
+  }
+  .featured-card-body { padding: 10px 12px 12px; }
+  .featured-card-title {
+    font-size: 13px; font-weight: 600; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; color: var(--color-text);
+  }
+  .featured-card-meta {
+    font-size: 11px; color: var(--color-muted); margin-top: 5px;
+    display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  }
+  .featured-card-src-icon {
+    width: 13px; height: 13px; border-radius: 2px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 7px; color: #fff; flex-shrink: 0;
+  }
+
+  /* Tab bar */
+  .tab-bar-wrap {
+    position: sticky; top: var(--header-h); z-index: 50;
+    background: #f5f5f7; padding: 10px 0 0; margin-bottom: 0;
+  }
+  .tab-bar {
+    display: flex; gap: 6px; align-items: center;
+    overflow-x: auto; white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 10px;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0; padding: 8px 20px; border-radius: 20px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface); font-size: 14px; font-weight: 500;
+    color: var(--color-muted); cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; gap: 6px; user-select: none;
+  }
+  .tab-btn.active { background: #1d1d1f; border-color: #1d1d1f; color: #fff; }
+  .tab-btn .tab-count { font-size: 11px; font-weight: 400; opacity: 0.6; }
+  .tab-more {
+    flex-shrink: 0; margin-left: auto; padding: 8px 16px;
+    font-size: 13px; font-weight: 500; color: var(--color-accent);
+    cursor: pointer; display: flex; align-items: center; gap: 4px;
+    transition: gap 0.2s; white-space: nowrap;
+  }
+  .tab-more:hover { gap: 8px; }
+  .tab-more::after { content: "→"; }
+
+  /* Tab Content */
+  .tab-content { display: none; margin-top: 12px; }
+  .tab-content.active { display: block; }
+
+  /* News List */
+  .news-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .news-item {
+    display: flex; gap: 12px; padding: 12px 14px;
+    background: var(--color-surface); border-radius: var(--radius-sm);
+    cursor: pointer; transition: background 0.15s;
+    border-bottom: 1px solid #f0f0f2; align-items: flex-start;
+  }
+  .news-item:hover { background: #f8f8fa; }
+  .news-item:last-child { border-bottom: none; }
+  .news-thumb {
+    width: 72px; height: 72px; border-radius: var(--radius-sm);
+    flex-shrink: 0; overflow: hidden; position: relative;
+  }
+  .news-thumb .list-tag {
+    position: absolute; top: 4px; left: 4px;
+    padding: 1px 6px; border-radius: 3px; font-size: 9px; font-weight: 600;
+    color: #fff; letter-spacing: 0.2px;
+  }
+  .news-content { flex: 1; min-width: 0; }
+  .news-source {
+    display: flex; align-items: center; gap: 5px; margin-bottom: 3px;
+  }
+  .news-source-icon {
+    width: 14px; height: 14px; border-radius: 3px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 7px; color: #fff; flex-shrink: 0;
+  }
+  .news-source-name { font-size: 11px; font-weight: 600; color: var(--color-muted); letter-spacing: 0.3px; }
+  .news-title {
+    font-size: 14px; font-weight: 600; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical;
+    overflow: hidden; color: var(--color-text); margin-bottom: 2px;
+  }
+  .news-summary {
+    font-size: 12px; color: var(--color-muted); line-height: 1.5;
+    display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .news-time { font-size: 11px; color: #a1a1a6; margin-top: 4px; }
+
+  .section-footer {
+    text-align: center; padding: 20px 0 8px; grid-column: 1 / -1;
+  }
+  .section-footer a {
+    font-size: 13px; color: var(--color-accent); font-weight: 500;
+    display: inline-flex; align-items: center; gap: 4px; transition: gap 0.2s;
+  }
+  .section-footer a:hover { gap: 8px; }
+  .section-footer a::after { content: "→"; }
+
+  .footer {
+    background: #1d1d1f; color: rgba(255,255,255,0.4);
+    padding: 28px 32px; text-align: center; font-size: 12px; line-height: 1.8;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 900px) {
+    .featured-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 20px 14px 40px; }
+    .header-inner { padding: 0 14px; }
+    .header-date { font-size: 10px; gap: 4px; }
+    .header-date .lunar { display: none; }
+    .featured-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .news-list { grid-template-columns: 1fr; gap: 6px; }
+    .news-thumb { width: 64px; height: 64px; }
+    .news-title { font-size: 13px; }
+    .news-item { padding: 10px 12px; }
+    .tab-btn { font-size: 13px; padding: 6px 14px; }
+    .tab-bar { gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="index.html">
+      <div class="logo-icon">🌐</div>
+      <span>全球动态</span>
+    </a>
+    <div class="header-date">
+      <span>2026年12月5日</span>
+      <span class="dot">·</span>
+      <span>周六</span>
+      <span class="dot">·</span>
+      <span class="lunar">农历10月27日</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Featured -->
+  <section class="featured-section">
+    <div class="featured-grid">
+      
+      <a class="featured-card" href="https://www.unite.ai/erin-witmer-vp-of-data-science-machine-learning-and-ai-at-pluralsight-interview-series/" target="_blank" rel="noopener">
+        <div class="featured-card-thumb" style="background:linear-gradient(135deg,#0f172a,#1e3a5f);">
+          <span class="featured-card-tag">🤖 AI</span>
+        </div>
+        <div class="featured-card-body">
+          <div class="featured-card-title">Erin Witmer, VP of Data Science, Machine Learning,</div>
+          <div class="featured-card-meta">
+            <span class="featured-card-src-icon" style="background:#f97316;">D</span>
+            DuckDuckGo AI · 5天前
+          </div>
+        </div>
+      </a>
+      
+      <a class="featured-card" href="https://www.newswise.com/articles/machine-learning-model-predicts-optimal-barley-haplotypes-for-future-climates" target="_blank" rel="noopener">
+        <div class="featured-card-thumb" style="background:linear-gradient(135deg,#1e293b,#312e81);">
+          <span class="featured-card-tag">🤖 AI</span>
+        </div>
+        <div class="featured-card-body">
+          <div class="featured-card-title">Machine learning model predicts optimal barley hap</div>
+          <div class="featured-card-meta">
+            <span class="featured-card-src-icon" style="background:#f97316;">D</span>
+            DuckDuckGo AI · 11月28日 00:00
+          </div>
+        </div>
+      </a>
+      
+      <a class="featured-card" href="https://thehill.com/policy/technology/6260595-nvidia-ceo-congress-tech-divide/" target="_blank" rel="noopener">
+        <div class="featured-card-thumb" style="background:linear-gradient(135deg,#1e293b,#4f46e5);">
+          <span class="featured-card-tag">🔧 科技</span>
+        </div>
+        <div class="featured-card-body">
+          <div class="featured-card-title">Jensen Huang divides Silicon Valley from Congress</div>
+          <div class="featured-card-meta">
+            <span class="featured-card-src-icon" style="background:#0891b2;">D</span>
+            DuckDuckGo Tech · 13小时前
+          </div>
+        </div>
+      </a>
+      
+      <a class="featured-card" href="https://www.forbes.com/sites/rogersands/2026/12/01/silicon-valley-wealth-is-reshaping-luxury-travel/" target="_blank" rel="noopener">
+        <div class="featured-card-thumb" style="background:linear-gradient(135deg,#1e293b,#3730a3);">
+          <span class="featured-card-tag">🔧 科技</span>
+        </div>
+        <div class="featured-card-body">
+          <div class="featured-card-title">Silicon Valley Wealth Is Reshaping Luxury Travel</div>
+          <div class="featured-card-meta">
+            <span class="featured-card-src-icon" style="background:#0891b2;">D</span>
+            DuckDuckGo Tech · 4天前
+          </div>
+        </div>
+      </a>
+      
+      <a class="featured-card" href="https://www.ntdtv.com/gb/2026/11/26/a104153819.html" target="_blank" rel="noopener">
+        <div class="featured-card-thumb" style="background:linear-gradient(135deg,#1e293b,#0891b2);">
+          <span class="featured-card-tag">💰 财经</span>
+        </div>
+        <div class="featured-card-body">
+          <div class="featured-card-title">股市跌太惨！韩国财经女主播解说时当场落泪（视频）</div>
+          <div class="featured-card-meta">
+            <span class="featured-card-src-icon" style="background:#059669;">D</span>
+            DuckDuckGo Finance · 11月27日 00:00
+          </div>
+        </div>
+      </a>
+      
+      <a class="featured-card" href="https://finance.sina.com.cn/jjxw/2026-11-20/doc-inizitcq4076996.shtml" target="_blank" rel="noopener">
+        <div class="featured-card-thumb" style="background:linear-gradient(135deg,#1e293b,#0e7490);">
+          <span class="featured-card-tag">💰 财经</span>
+        </div>
+        <div class="featured-card-body">
+          <div class="featured-card-title">每经记者｜卢祥勇 每经编辑｜张锦河</div>
+          <div class="featured-card-meta">
+            <span class="featured-card-src-icon" style="background:#059669;">D</span>
+            DuckDuckGo Finance · 11月20日 00:00
+          </div>
+        </div>
+      </a>
+      
+      <a class="featured-card" href="https://www.businessinsider.com/tech-memo-meta-scale-ai-investment-mark-zuckerberg-2025-6" target="_blank" rel="noopener">
+        <div class="featured-card-thumb" style="background:linear-gradient(135deg,#1e293b,#059669);">
+          <span class="featured-card-tag">▶ 视频</span>
+        </div>
+        <div class="featured-card-body">
+          <div class="featured-card-title">The controversy swirling around Scale AI, explaine</div>
+          <div class="featured-card-meta">
+            <span class="featured-card-src-icon" style="background:#e11d48;">D</span>
+            DuckDuckGo Video · 06月27日 00:00
+          </div>
+        </div>
+      </a>
+      
+      <a class="featured-card" href="https://www.nytimes.com/video/opinion/100000011326355/the-ai-debt-pile-explained.html" target="_blank" rel="noopener">
+        <div class="featured-card-thumb" style="background:linear-gradient(135deg,#1e293b,#065f46);">
+          <span class="featured-card-tag">▶ 视频</span>
+        </div>
+        <div class="featured-card-body">
+          <div class="featured-card-title">The A.I. Debt Pile, Explained</div>
+          <div class="featured-card-meta">
+            <span class="featured-card-src-icon" style="background:#e11d48;">D</span>
+            DuckDuckGo Video · Opinion17 
+          </div>
+        </div>
+      </a>
+      
+    </div>
+  </section>
+
+  <!-- Tab bar -->
+  <div class="tab-bar-wrap">
+    <div class="tab-bar">
+      
+      <button class="tab-btn active" data-tab="ai">🤖 AI 资讯 <span class="tab-count">50</span></button>
+      
+      <button class="tab-btn " data-tab="tech">🔧 科技动态 <span class="tab-count">50</span></button>
+      
+      <button class="tab-btn " data-tab="finance">💰 财经要闻 <span class="tab-count">50</span></button>
+      
+      <button class="tab-btn " data-tab="video">▶ 热门视频 <span class="tab-count">50</span></button>
+      
+      <a class="tab-more" href="tag-page/ai/">查看更多</a>
+    </div>
+  </div>
+
+  <!-- Tab Contents -->
+  
+  <div class="tab-content active" id="tabAi">
+    <div class="news-list">
+      
+      <a class="news-item" href="https://www.infoq.cn/article/voNoklSOkqSvGuFmYDQq?utm_source=rss&utm_medium=article" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f59e0b;">Q</span>
+            <span class="news-source-name">InfoQ</span>
+          </div>
+          <div class="news-title">再吹安全就不礼貌了：连Rust都没兜住，大厂抢卖AI修复生意</div>
+          <div class="news-summary">点击查看原文></div>
+          <div class="news-time">1小时前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.infoq.cn/article/HJAvAfamzoHPhfUBc0sN?utm_source=rss&utm_medium=article" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f59e0b;">Q</span>
+            <span class="news-source-name">InfoQ</span>
+          </div>
+          <div class="news-title">连评判 AI 的 AI 都不可靠！如何将“天生不确定”的大模型装进金融级生产系统？</div>
+          <div class="news-summary">点击查看原文></div>
+          <div class="news-time">2小时前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.infoq.cn/article/HUdVL13figaTiIIyb0Nh?utm_source=rss&utm_medium=article" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f59e0b;">Q</span>
+            <span class="news-source-name">InfoQ</span>
+          </div>
+          <div class="news-title">Claude Code 新增实验性代码模式：使用 JavaScript 编排工具调用</div>
+          <div class="news-summary">点击查看原文></div>
+          <div class="news-time">3小时前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.infoq.cn/article/KbBK5m4pi2umEDcbMzOm?utm_source=rss&utm_medium=article" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f59e0b;">Q</span>
+            <span class="news-source-name">InfoQ</span>
+          </div>
+          <div class="news-title">电商广告模型的生成式演进与后训练实践｜AICon北京</div>
+          <div class="news-summary">点击查看原文></div>
+          <div class="news-time">3小时前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.infoq.cn/article/lohZSy8mWjkDdF4NXeUr?utm_source=rss&utm_medium=article" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f59e0b;">Q</span>
+            <span class="news-source-name">InfoQ</span>
+          </div>
+          <div class="news-title">OpenAI和Anthropic底层架构接近Kimi，后训练全靠30人熬夜打补丁｜前核心研究员万字揭秘</div>
+          <div class="news-summary">点击查看原文></div>
+          <div class="news-time">18小时前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.infoq.cn/article/Quvj2kgAkqTjD2ysWeAm?utm_source=rss&utm_medium=article" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f59e0b;">Q</span>
+            <span class="news-source-name">InfoQ</span>
+          </div>
+          <div class="news-title">数据治理、AI Agent、系统安全如何协同演进？观测未来大会给出新答案</div>
+          <div class="news-summary">点击查看原文></div>
+          <div class="news-time">19小时前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.infoq.cn/article/W0QrZuHl44D7W774UWLw?utm_source=rss&utm_medium=article" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f59e0b;">Q</span>
+            <span class="news-source-name">InfoQ</span>
+          </div>
+          <div class="news-title">超越OpenRouter，百度盯上AI模型交易：不只比价格，还要给供应商算信用账</div>
+          <div class="news-summary">点击查看原文></div>
+          <div class="news-time">20小时前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.infoq.cn/article/sv3K1cqbPgtwBoPfdAyL?utm_source=rss&utm_medium=article" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f59e0b;">Q</span>
+            <span class="news-source-name">InfoQ</span>
+          </div>
+          <div class="news-title">从固定编排到自进化蜂群：EvoMap 如何让 Agent 继承经验</div>
+          <div class="news-summary">点击查看原文></div>
+          <div class="news-time">21小时前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.infoq.cn/article/tUCLKSBhEe0g6vxGgbOp?utm_source=rss&utm_medium=article" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f59e0b;">Q</span>
+            <span class="news-source-name">InfoQ</span>
+          </div>
+          <div class="news-title">Agoda 借助模块化架构将 API 代码评审时长缩短 64%</div>
+          <div class="news-summary">点击查看原文></div>
+          <div class="news-time">23小时前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.infoq.cn/article/rgfVjeeVZC3SWmwoZyF3?utm_source=rss&utm_medium=article" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f59e0b;">Q</span>
+            <span class="news-source-name">InfoQ</span>
+          </div>
+          <div class="news-title">谷歌发布 Agent Compute Engine，用于安全运行 AI 智能体</div>
+          <div class="news-summary">点击查看原文></div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.infoq.cn/article/keBc1W1jA3yC3lf48Zt2?utm_source=rss&utm_medium=article" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f59e0b;">Q</span>
+            <span class="news-source-name">InfoQ</span>
+          </div>
+          <div class="news-title">AWS Lambda 提供 GPU 推理，支持 48 个并发调用，共享同一个 GPU 模型</div>
+          <div class="news-summary">点击查看原文></div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.infoq.cn/article/OequZ00OwqBQwNlcaJgz?utm_source=rss&utm_medium=article" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f59e0b;">Q</span>
+            <span class="news-source-name">InfoQ</span>
+          </div>
+          <div class="news-title">Claude Code 被曝其“不再询问”功能会泄露密钥</div>
+          <div class="news-summary">点击查看原文></div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Stock market today: Dow, S&P 500, Nasdaq sink as AI sell-off deepens, bitcoin...</div>
+          <div class="news-summary">Fears over artificial intelligence flared following an OpenAI (OPAI.PVT) report,</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/technology/artificial-intelligence/computer-scientists-create-reinforcement-learning-model-to-prevent-network-failures/ar-AA2iO80M?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Computer scientists create 'reinforcement learning' model to prevent network failures</div>
+          <div class="news-summary">As artificial intelligence (AI) usage continues to grow exponentially, the machi</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/technology/ai/articles/zoro-marketing-technology-officially-launches-170700284.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">ZORO Marketing and Technology Officially Launches ZORO Social, the AI Social Media Platform That Plans Next Week's Posts for You</div>
+          <div class="news-summary">New AI Autopilot drafts a full week of on-brand posts and inbox replies for appr</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-in/money/general/amazon-unveils-new-ai-model-and-chip-technology-to-compete-with-nvidia/ar-AA2iMexK?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Amazon unveils new AI model and chip technology to compete with Nvidia</div>
+          <div class="news-summary">A New Era in AI Technology The landscape of artificial intelligence (AI) is witn</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/technology/ai/articles/bestow-unveils-ai-native-migration-140000573.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Bestow Unveils AI-Native Migration Technology, Works with Deloitte to Help Carriers Modernize Legacy Systems</div>
+          <div class="news-summary">Bestow, the leading technology platform powering life and annuity carriers, toda</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/general/president-trump-s-investment-team-buys-2-ultra-popular-artificial-intelligence-ai-stocks/ar-AA2iQJrC" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">President Trump's investment team buys 2 ultra-popular artificial intelligence (AI) stocks</div>
+          <div class="news-summary">President Trump's investment team bought shares of Nvidia and Micron in Septembe</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.yahoo.com/entertainment/music/new-albums/articles/damon-albarn-discusses-ai-artificial-190000827.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Damon Albarn discusses AI through his Artificial movie score for a film about Sam Altman</div>
+          <div class="news-summary">Damon Albarn shares his views on artificial intelligence and human creativity wh</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.seattletimes.com/business/who-is-using-super-intelligence-trumps-preferred-ai-term/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Who Is Using 'Super Intelligence,' Trump's Preferred AI Term?</div>
+          <div class="news-summary">President Donald Trump has made no secret of his desire to rebrand artificial in</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/technology/artificial-intelligence/ai-to-super-intelligence-rebrand-creates-headache-in-slovenia-with-23k-si-domains-registered-per-day/ar-AA2iTyqr" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">AI to super intelligence rebrand creates headache in Slovenia — with 23k .SI domains registered per day</div>
+          <div class="news-summary">Donald Trump's push to rename Artificial Intelligence has brought unwanted atten</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-xl/asia/pakistan/artificial-intelligence-and-the-future-of-public-administrationpublished-on-december-5-2026-937-am/ar-AA2iTIwl?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Artificial Intelligence and the Future of Public AdministrationPublished on: December 5, 2026 9:37 AM</div>
+          <div class="news-summary">Pakistan, Dec. 5 -- Artificial intelligence can help governments analyse informa</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-gb/technology/artificial-intelligence/ai-minister-says-he-s-worried-about-risk-of-human-extinction-from-the-technology/ar-AA2iH3F1?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">AI minister says he’s worried about risk of human extinction from the technology</div>
+          <div class="news-summary">AI minister says he’s worried about risk of human extinction from the technology</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-in/money/general/amazon-unveils-new-ai-model-and-chip-technology-to-compete-with-nvidia/ar-AA2iMexK?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Amazon unveils new AI model and chip technology to compete with Nvidia</div>
+          <div class="news-summary">A New Era in AI Technology The landscape of artificial intelligence (AI) is witn</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-au/news/other/fox-news-host-praised-for-what-she-did-next-after-being-called-out-by-trump/ar-AA2iS4Ha?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Fox News host praised for what she did next after being called out by Trump</div>
+          <div class="news-summary">Fox News host praised for what she did next after being called out by Trump ...</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.newswise.com/articles/chandra-team-uses-machine-learning-to-describe-cosmic-images-faster" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Chandra Team Uses Machine Learning to Describe Cosmic Images Faster | Newswise</div>
+          <div class="news-summary">Researchers at NASA’s Chandra X-ray Center have demonstrated how machine learnin</div>
+          <div class="news-time">3天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://tech.yahoo.com/ai/articles/where-name-artificial-intelligence-came-140417424.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Where the name artificial intelligence came from and why super intelligence is...</div>
+          <div class="news-summary">Cybernetics, machine intelligence, superintelligence and artificial intelligence</div>
+          <div class="news-time">3天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/technology/ai/articles/austin-technology-leaders-gather-one-143000069.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Austin Technology Leaders Gather One Week From Today to Explore the New AI Leadership Mandate at HMG Strategy’s 2nd Annual C-Level Technology Leadership Summit</div>
+          <div class="news-summary">Complimentary executive passes are still available for the December 8 summit at </div>
+          <div class="news-time">3天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://circleid.com/posts/20200224_there_is_no_artificial_intelligence" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">There Is No Artificial Intelligence</div>
+          <div class="news-summary">It seems like most new technology today comes with a lot of hype. Just a few yea</div>
+          <div class="news-time">3天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://bioengineer.org/review-details-how-gpus-and-machine-learning-advance-molecular-dynamics-simulations/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Review details how GPUs and machine learning advance molecular dynamics simulations</div>
+          <div class="news-summary">A review in Discover Chemistry summarizes the physical principles, force fields,</div>
+          <div class="news-time">3天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://news.northeastern.edu/2026/12/01/ai-agent-attacks-smart-devices/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Technology experts weigh in on self-replicating AI that could run on household devices</div>
+          <div class="news-summary">AI agents could soon attack smart home devices, Anthropic says. A Northeastern p</div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/technology/ai/articles/microchip-technology-carving-data-center-152000850.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Microchip Technology Is Carving Out Its Data Center Business to Unlock AI Value</div>
+          <div class="news-summary">Microchip Technology plans to spin off its data center unit as PMC Solutions Inc</div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/news/other/openai-revenue-report-revives-artificial-intelligence-fears-ai-stocks-fall/ar-AA2iPb2l?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">OpenAI revenue report revives artificial intelligence fears; AI stocks fall</div>
+          <div class="news-summary">OpenAI revenue reportedly is stalling, below the AI startup's internal targets, </div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.unite.ai/erin-witmer-vp-of-data-science-machine-learning-and-ai-at-pluralsight-interview-series/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Erin Witmer, VP of Data Science, Machine Learning, and AI at Pluralsight – Inter...</div>
+          <div class="news-summary">Erin Witmer is Vice President of Data Science, Machine Learning, and AI at Plura</div>
+          <div class="news-time">5天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://note.com/takayukimatsuura/n/nd8408462b572?hl=en" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Does Machine Learning's "Hidden Debt" Accumulate Even in Small Systems? Applying It to Three Systems Revealed That 8 Out of 9 Types Were Untouched or Only Partially Addressed ...</div>
+          <div class="news-summary">What You Will Learn from This ArticleA well-known paper argues that machine lear</div>
+          <div class="news-time">5天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://bioengineer.org/machine-learning-model-diagnoses-community-acquired-pneumonia-using-routine-clinical-data/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Machine Learning Model Diagnoses Community Acquired Pneumonia Using Routine Clinical Data</div>
+          <div class="news-summary">A retrospective study demonstrated that an eXtreme Gradient Boosting machine lea</div>
+          <div class="news-time">5天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.benzinga.com/quote/CHAT" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Roundhill Generative AI & Technology ETF (CHAT) Stock Price, Quote, News &...</div>
+          <div class="news-summary">Get real-time Roundhill Generative AI & Technology ETF (CHAT) stock price, chart</div>
+          <div class="news-time">6天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-in/news/other/coursera-courses-to-explore-in-2026-for-ai-machine-learning-and-prompt-engineering/ar-AA2iw71r?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Coursera courses to explore in 2026 for AI, machine learning and prompt engineering</div>
+          <div class="news-summary">Explore four Coursera programmes covering AI agents, artificial intelligence pro</div>
+          <div class="news-time">6天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/technology/ai/articles/zjk-secures-patent-quick-release-130000955.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">ZJK Secures Patent for Quick-Release Vibration-Damping Technology for AI Data Center Applications</div>
+          <div class="news-summary">Patented Design Supports Quick-Release Maintenance and Offers Potential Cost Sav</div>
+          <div class="news-time">6天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.newswise.com/articles/machine-learning-model-predicts-optimal-barley-haplotypes-for-future-climates" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Machine learning model predicts optimal barley haplotypes for future climates |...</div>
+          <div class="news-summary">A new machine learning-powered genomic selection model can predict barley perfor</div>
+          <div class="news-time">11月28日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://bioengineer.org/machine-learning-models-for-athlete-injury-prediction-lack-proof-of-real-world-utility/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Machine Learning Models for Athlete Injury Prediction Lack Proof of Real-World Utility</div>
+          <div class="news-summary">A systematic review reveals that machine learning models predicting athletic inj</div>
+          <div class="news-time">11月28日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.emjreviews.com/respiratory/news/machine-learning-uncovers-hidden-extubation-failure-risk/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Machine Learning Uncovers Hidden Extubation Failure Risk</div>
+          <div class="news-summary">Machine learning identifies patients at increased risk of extubation failure des</div>
+          <div class="news-time">11月28日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-in/news/other/coursera-courses-to-explore-in-2026-for-ai-machine-learning-and-prompt-engineering/ar-AA2iw71r?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Coursera courses to explore in 2026 for AI, machine learning and prompt engineering</div>
+          <div class="news-summary">Explore four Coursera programmes covering AI agents, artificial intelligence pro</div>
+          <div class="news-time">11月28日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.emjreviews.com/respiratory/news/machine-learning-uncovers-hidden-extubation-failure-risk/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Machine Learning Uncovers Hidden Extubation Failure Risk</div>
+          <div class="news-summary">Machine learning identifies patients at increased risk of extubation failure des</div>
+          <div class="news-time">11月27日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/general/president-trump-s-investment-team-buys-2-ultra-popular-artificial-intelligence-ai-stocks/ar-AA2iQJrC?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">President Trump's investment team buys 2 ultra-popular artificial intelligence (AI) stocks</div>
+          <div class="news-summary">President Trump’s investment team bought shares of Nvidia and Micron in Septembe</div>
+          <div class="news-time">11月27日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/technology/artificial-intelligence/two-pilots-sat-inside-this-experimental-f-16-but-artificial-intelligence-was-flying-the-aircraft/vi-AA2iQViv?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Two pilots sat inside this experimental F-16 but artificial intelligence was flying the aircraft</div>
+          <div class="news-summary">Originally developed as an experimental F-16 in the late 1980s, the X-62 VISTA b</div>
+          <div class="news-time">11月26日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/technology/ai/articles/kioxia-develops-high-accuracy-interpretable-011000068.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Kioxia Develops High-Accuracy, Interpretable Visual AI Technology</div>
+          <div class="news-summary">Kioxia developed a visual AI technology combining high-accuracy recognition with</div>
+          <div class="news-time">11月16日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-in/technology/artificial-intelligence/king-charles-iii-tech-leaders-unveil-principles-to-head-off-existential-risks-of-ai/ar-AA2iRmpn?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">King Charles III, tech leaders unveil principles to head off existential risks of AI</div>
+          <div class="news-summary">London, Dec 4 (AP) You can say one thing about King Charles III: He's always bee</div>
+          <div class="news-time">11月16日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/top-stocks/2-artificial-intelligence-ai-chip-stocks-to-buy-hand-over-fist-before-2027/ar-AA2iSgRA?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">2 artificial intelligence (AI) chip stocks to buy hand over fist before 2027</div>
+          <div class="news-summary">Nvidia and Micron's stock buyback programs could make these beaten-down AI chip </div>
+          <div class="news-time">11月15日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/technology/artificial-intelligence/computer-scientists-create-reinforcement-learning-model-to-prevent-network-failures/ar-AA2iO80M?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#7c3aed;">ai</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#f97316;">D</span>
+            <span class="news-source-name">DuckDuckGo AI</span>
+          </div>
+          <div class="news-title">Computer scientists create 'reinforcement learning' model to prevent network failures</div>
+          <div class="news-summary">As artificial intelligence (AI) usage continues to grow exponentially, the machi</div>
+          <div class="news-time">11月13日 00:00</div>
+        </div>
+      </a>
+      
+    </div>
+    <div class="section-footer"><a href="tag-page/ai/">查看全部 50+ 条🤖 AI 资讯</a></div>
+  </div>
+  
+  <div class="tab-content " id="tabTech">
+    <div class="news-list">
+      
+      <a class="news-item" href="https://thehill.com/policy/technology/6260595-nvidia-ceo-congress-tech-divide/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Jensen Huang divides Silicon Valley from Congress</div>
+          <div class="news-summary">The divide between Silicon Valley and Congress was on full display this week, wh</div>
+          <div class="news-time">13小时前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.nbcbayarea.com/news/local/humane-society-silicon-valley-opens-facility/4186188/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Humane Society Silicon Valley opens new adoption facility</div>
+          <div class="news-summary">The organization has remained operational at its Ames Road location while rebuil</div>
+          <div class="news-time">13小时前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.oschina.net/news/504073" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#22c55e;">源</span>
+            <span class="news-source-name">开源中国</span>
+          </div>
+          <div class="news-title">代码不再是瓶颈，那真正稀缺的是什么？</div>
+          <div class="news-summary">去年从 KubeCon 回来，bexx 脑子里装着一个点子：用 Rust 写一个 Kubernetes Gateway API 控制器，后面接一个 Rust 写</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.oschina.net/news/504073" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#22c55e;">源</span>
+            <span class="news-source-name">开源中国</span>
+          </div>
+          <div class="news-title">代码不再是瓶颈，那真正稀缺的是什么？</div>
+          <div class="news-summary">去年从 KubeCon 回来，bexx 脑子里装着一个点子：用 Rust 写一个 Kubernetes Gateway API 控制器，后面接一个 Rust 写</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.oschina.net/news/504072" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#22c55e;">源</span>
+            <span class="news-source-name">开源中国</span>
+          </div>
+          <div class="news-title">QuotaPanel v0.4.0 支持自定义额度源，界面支持俄语</div>
+          <div class="news-summary">额度源从 17 个开到 28 个，你还能自己再接一个。 QuotaPanel 是个桌面小面板，把 Claude、Codex、Cursor、DeepSeek 这些</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.oschina.net/news/504072" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#22c55e;">源</span>
+            <span class="news-source-name">开源中国</span>
+          </div>
+          <div class="news-title">QuotaPanel v0.4.0 支持自定义额度源，界面支持俄语</div>
+          <div class="news-summary">额度源从 17 个开到 28 个，你还能自己再接一个。 QuotaPanel 是个桌面小面板，把 Claude、Codex、Cursor、DeepSeek 这些</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.oschina.net/news/504071" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#22c55e;">源</span>
+            <span class="news-source-name">开源中国</span>
+          </div>
+          <div class="news-title">phimint：Rust 写的终端 AI 编程 agent — v0.16.0 发布：doctor 探针裁决、模型降级链与发布签名校验</div>
+          <div class="news-summary">phimint v0.16.0 已发布（2026-12-04）。phimint 是一个用 Rust 写的终端 AI 编程 agent：一条命令装上，配好 API</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.oschina.net/news/504071" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#22c55e;">源</span>
+            <span class="news-source-name">开源中国</span>
+          </div>
+          <div class="news-title">phimint：Rust 写的终端 AI 编程 agent — v0.16.0 发布：doctor 探针裁决、模型降级链与发布签名校验</div>
+          <div class="news-summary">phimint v0.16.0 已发布（2026-12-04）。phimint 是一个用 Rust 写的终端 AI 编程 agent：一条命令装上，配好 API</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.oschina.net/news/504069" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#22c55e;">源</span>
+            <span class="news-source-name">开源中国</span>
+          </div>
+          <div class="news-title">qData 开源数据中台 v1.6.10 发布：新增数据同步字段映射，优化 MySQL 兼容性与 ETL 权限管理</div>
+          <div class="news-summary">qData 数据中台开源版 v1.6.10 正式发布。本次更新围绕数据集成、数据资产和任务运行管理进行功能完善，数据同步支持源目标字段映射，同时优化 MySQL</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.oschina.net/news/504069" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#22c55e;">源</span>
+            <span class="news-source-name">开源中国</span>
+          </div>
+          <div class="news-title">qData 开源数据中台 v1.6.10 发布：新增数据同步字段映射，优化 MySQL 兼容性与 ETL 权限管理</div>
+          <div class="news-summary">qData 数据中台开源版 v1.6.10 正式发布。本次更新围绕数据集成、数据资产和任务运行管理进行功能完善，数据同步支持源目标字段映射，同时优化 MySQL</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.oschina.net/news/504067" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#22c55e;">源</span>
+            <span class="news-source-name">开源中国</span>
+          </div>
+          <div class="news-title">qData 主数据平台（qData-mdm）开源版 v1.0.3 发布：新增主数据状态配置，升级批量导入审批与质量任务管控</div>
+          <div class="news-summary">qData 主数据平台开源版 v1.0.3 正式发布。本次更新新增主数据域与模型目录状态配置，同时围绕质量任务操作管控、批量导入审批及页面信息展示进行优化，进一</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.oschina.net/news/504066" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#22c55e;">源</span>
+            <span class="news-source-name">开源中国</span>
+          </div>
+          <div class="news-title">Orin v1.7.0 正式发布 向专业音乐播放器迈进</div>
+          <div class="news-summary">轻量、开源、跨平台的 Orin 音乐播放器迎来了 v1.7.0 版本！这一版我们把精力集中在了音质与播放核心上——换上了全新的音频引擎，补齐了发烧友最关心的采样</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.oschina.net/news/504065" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#22c55e;">源</span>
+            <span class="news-source-name">开源中国</span>
+          </div>
+          <div class="news-title">Chrome 计划停止信任使用 ECDSA P-256 算法的 CA 密钥</div>
+          <div class="news-summary">Chrome 宣布：自 2027 年 3 月 15 日起，停止信任使用 ECDSA P-256 (secp256r1) 算法的证书颁发机构 (CA) 密钥。 证</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.oschina.net/news/504062" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#22c55e;">源</span>
+            <span class="news-source-name">开源中国</span>
+          </div>
+          <div class="news-title">Qwen4-35B-A3B 开源发布：持百万上下文、可自托管部署</div>
+          <div class="news-summary">阿里通义千问团队今天开源发布 Qwen4-35B-A3B。参数 35B，但每次推理只激活 3B，原生多模态，支持百万上下文。 官方给的定位是“面向真实世界的生产</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.oschina.net/news/504061" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#22c55e;">源</span>
+            <span class="news-source-name">开源中国</span>
+          </div>
+          <div class="news-title">DeepSeek 发布开源 AI 风险管控文件</div>
+          <div class="news-summary">DeepSeek 在官网发布了一份《Deepseek AI 系统性风险管理政策摘要》。这份文件不长，但有一处内容值得关注：当模型能力达到或超过全球前沿水平时，除</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.oschina.net/news/504060" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#22c55e;">源</span>
+            <span class="news-source-name">开源中国</span>
+          </div>
+          <div class="news-title">🔥Jync v2.6.0 · 多实例集群、ETL 运行监控与统一变更日志</div>
+          <div class="news-summary">本版概要 v2.6.0 新增多实例集群、ETL 运行监控与统一变更日志，并修复 PostgreSQL 元数据库 LOB 等可靠性问题；建议所有 2.5.x 用户</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/technology/articles/ecb-europes-quiet-tech-champions-143326347.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">ECB: Europe's 'quiet tech champions' stronger than often claimed</div>
+          <div class="news-summary">Europe's tech sector is better placed in the global race than is often claimed, </div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.sfexaminer.com/silicon-valley-office-of-protocol-holiday-lights-at-filoli/collection_803f78d9-3b28-43d0-a786-bde68d1ef6c5.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Silicon Valley Office of Protocol Holiday Lights at Filoli</div>
+          <div class="news-summary">Click here to view this item from sfexaminer.com.</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.gurufocus.com/news/9239949/eigenq-and-silicon-valley-acquisition-corp-announce-effectiveness-of-form-s4-registration-statement" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">EigenQ and Silicon Valley Acquisition Corp. Announce Effectiveness of Form S-4...</div>
+          <div class="news-summary">EigenQ and Silicon Valley Acquisition Corp. Announce Effectiveness of Form S-4 R</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/technology/ai/articles/2027-u-tokens-fintech-strategies-202313619.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">2027 U.S. Tokens And Fintech Strategies: Must-Knows And Tech</div>
+          <div class="news-summary">2027 will be a year of big challenges and opportunities for the banking, token, </div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://tech.yahoo.com/ai/article/tech-giants-are-freaking-out-over-urgently-needed-data-security-upgrades-to-curb-ai-powered-threats-heres-why-you-shouldnt-yet-194814728.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Tech giants are freaking out over urgently needed data security upgrades to curb...</div>
+          <div class="news-summary">Concerns that advanced computers may soon crack existing encryption technologies</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://pr.newsaegis.com/article/Technology-workforce-grows-outside-the-tech-sector-as-hiring-activity-runs-well-ahead-of-last-year-CompTIA-analysis-finds/6b12e201bde2404dafe24886" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Technology workforce grows outside the tech sector as hiring activity runs well...</div>
+          <div class="news-summary">Tech occupation employment up nearly 500,000 from a year ago Tech unemployment r</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.tallahassee.com/story/news/local/2026/12/04/atlanta-businessman-gene-dusty-milner-killed-in-florida-helicopter-crash-jefferson-county-faa/93082339007/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Forever remembered': Atlanta tech leader killed in helicopter crash</div>
+          <div class="news-summary">Atlanta tech leader Gene 'Dusty' Milner Jr. died in a helicopter crash at a Jeff</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://seekingalpha.com/article/4974605-credo-technology-ai-boom-is-increasingly-profitable-buy-the-drop-upgrade" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Credo Technology's AI Boom Is Increasingly Profitable, Buy The Drop (Rating Upgrade)</div>
+          <div class="news-summary">Credo Technology Group Holding Ltd. delivered 102% year-over-year top-line growt</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.gurufocus.com/news/9240259/icahn-enterprises-iep-stock-is-down-66-today-without-company-news" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Icahn Enterprises (IEP) Stock Is Down 6.6% Today Without Company News</div>
+          <div class="news-summary">Icahn Enterprises (IEP) stock is down 6.6% today, as of 10:15 a.m. ET on Friday,</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.gurufocus.com/news/9240420/medical-properties-trust-mpt-stock-is-down-57-today-without-company-news" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Medical Properties Trust (MPT) Stock Is Down 5.7% Today Without Company News</div>
+          <div class="news-summary">Medical Properties Trust (MPT) stock is down 5.7% today, as of 11:30 a.m. ET on </div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.gurufocus.com/news/9240315/clear-secure-you-stock-is-up-66-today-without-company-news" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Clear Secure (YOU) Stock Is Up 6.6% Today Without Company News</div>
+          <div class="news-summary">Clear Secure (YOU) stock is up 6.6% today, as of 10:45 a.m. ET on Friday, Dec. 4</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.yahoo.com/lifestyle/family-relationships/articles/silicon-valley-geeks-hiring-wing-184942639.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Silicon Valley geeks are hiring ‘wing-women’ just to learn how to say hello to girls</div>
+          <div class="news-summary">The tech geeks of HBO's "Silicon Valley" were famously hopeless around women. Th</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.yahoo.com/news/world/articles/silicon-valley-digital-artist-pioneer-051503773.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Silicon Valley digital arts pioneer and her friend murdered in Panama,...</div>
+          <div class="news-summary">Lyn Bishop, a Bay Area woman with deep ties to Silicon Valley, and her friend, D</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.fox44news.com/business/press-releases/cision/20261203IO11564/tech-mahindra-and-google-cloud-expand-strategic-partnership-to-scale-agentic-ai-across-global-enterprises" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Tech Mahindra and Google Cloud Expand Strategic Partnership to Scale Agentic AI...</div>
+          <div class="news-summary">Tech Mahindra to deploy Gemini Enterprise to transform internal operations and a</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.wsj.com/livecoverage/jensen-huang-senate-hearing-12-03-2026/card/jkKg8pE6Fqy6GEqsm4V7" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Grilling Unusual for a Silicon Valley Celebrity</div>
+          <div class="news-summary">As he faces tough questions from the Senate, Jensen Huang finds himself in a hot</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://pr.valdostadailytimes.com/article/Humane-Society-Silicon-Valley-Reopens-Dog-Adoptions-Lobby-Marking-Major-Milestone-in-Fire-Recovery-and-Rebuild/6b126943d2b70600021457b4" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Humane Society Silicon Valley Reopens Dog Adoptions Lobby, Marking Major...</div>
+          <div class="news-summary">Nearly two years after the fire, HSSV celebrates the completion of Phase 1 of it</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/news/other/faa-leader-explains-how-faulty-technology-in-arkansas-disrupted-air-traffic-across-the-us/ar-AA2iAEME?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">FAA leader explains how faulty technology in Arkansas disrupted air traffic across the US</div>
+          <div class="news-summary">Technology issues that disrupted air traffic across the U.S. last month were cau</div>
+          <div class="news-time">3天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/technology/artificial-intelligence/anthropic-says-it-has-found-theoretical-weaknesses-in-encryption-technology/ar-AA2iBitc?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Anthropic says it has found theoretical weaknesses in encryption technology</div>
+          <div class="news-summary">It says the results do not have consequences for today’s security systems but ra</div>
+          <div class="news-time">3天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.nytimes.com/2026/12/02/business/silicon-valley-spying-ai-nvidia.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Silicon Valley’s Spying Problem Goes Beyond Nvidia</div>
+          <div class="news-summary">Even before the Jensen Huang scandal, intelligence officers and major tech firms</div>
+          <div class="news-time">3天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/technology/articles/silicon-valley-bank-payment-vet-201400030.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">A Silicon Valley Bank payment vet’s advice to weather a shutdown</div>
+          <div class="news-summary">Oracle cloud integration architect and payments technology veteran Arun Kumar Pa</div>
+          <div class="news-time">3天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.forbes.com/sites/rogersands/2026/12/01/silicon-valley-wealth-is-reshaping-luxury-travel/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Silicon Valley Wealth Is Reshaping Luxury Travel</div>
+          <div class="news-summary">There’s a shift in how Silicon Valley approaches luxury travel. Travelers who ca</div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/economy/fed-hired-consultant-provides-deeper-look-into-silicon-valley-bank-s-failure/ar-AA2izpur?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Fed-hired consultant provides deeper look into Silicon Valley Bank's failure</div>
+          <div class="news-summary">By Pete Schroeder WASHINGTON, Nov 30 (Reuters) - A consultancy firm charged with</div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/technology/tech-companies/the-nvidia-scandal-brings-scrutiny-of-chinese-access-to-american-chip-technology/ar-AA2izfRo?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">The Nvidia scandal brings scrutiny of Chinese access to American chip technology</div>
+          <div class="news-summary">The scandal surrounding Nvidia CEO Jensen Huang is stirring debate over whether </div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/technology/artificial-intelligence/anthropic-says-it-has-found-theoretical-weaknesses-in-encryption-technology/ar-AA2iBitc?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Anthropic says it has found theoretical weaknesses in encryption technology</div>
+          <div class="news-summary">It says the results do not have consequences for today’s security systems but ra</div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://travel.yahoo.com/advice/lifestyle/articles/silicon-valley-wealth-reshaping-luxury-115236774.html;_ylt=A2RRcNStfxJrmgIAXgDQtDMD;_ylu=Y29sbwN1cy1lYXN0LTEEcG9zAzkEdnRpZAMEc2VjA3Ny" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Silicon Valley Wealth Is Reshaping Luxury Travel</div>
+          <div class="news-summary">There’s a shift in how Silicon Valley approaches luxury travel. Travelers who ca</div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://pr.cullmantimes.com/article/Silicon-Valley-Aesthetic-Dermatology-a-Skin-Care-Clinic-Near-San-Mateo-and-Palo-Alto-Announces-Post-for-Great-Holiday-Skin/6b0d234945cd680002b61834" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Silicon Valley Aesthetic Dermatology, a Skin Care Clinic Near San Mateo and Palo...</div>
+          <div class="news-summary">Silicon Valley Aesthetic Dermatology is pleased to announce new content for easy</div>
+          <div class="news-time">5天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/markets/stocks/articles/eigenq-silicon-valley-acquisition-corp-120000491.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">EigenQ and Silicon Valley Acquisition Corp. Announce Effectiveness of Form S-4 Registration Statement</div>
+          <div class="news-summary">EigenQ, Inc. ("EigenQ") and Silicon Valley Acquisition Corp. (Nasdaq: SVAQ) ("SV</div>
+          <div class="news-time">11月28日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://seekingalpha.com/news/4679589-credo-technology-group-slides-11-percent-amid-broad-technology-sector-weakness" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Credo Technology Group slides 11% amid broad technology-sector weakness</div>
+          <div class="news-summary">Credo Technology Group shares fall nearly 11% to $101.18 in morning trading as X</div>
+          <div class="news-time">11月25日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-xl/money/technology/tech-industry-s-boomerang-ceos-see-quick-returns-resurgences/ar-AA2i4Q3M?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Tech industry's boomerang CEOs see quick returns, resurgences</div>
+          <div class="news-summary">NVIDIA CEO Jensen Huang returned on the 23rd (local time), just 11 days after re</div>
+          <div class="news-time">11月24日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.theatlantic.com/technology/2026/11/silicon-valley-model-collapse/689505/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Silicon Valley Is Suffering From Model Collapse</div>
+          <div class="news-summary">For anyone living outside Northern California, a lot of the messages coming out </div>
+          <div class="news-time">11月15日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://seekingalpha.com/article/4974605-credo-technology-ai-boom-is-increasingly-profitable-buy-the-drop-upgrade" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Credo Technology's AI Boom Is Increasingly Profitable, Buy The Drop (Rating Upgrade)</div>
+          <div class="news-summary">Credo Technology Group Holding Ltd. delivered 102% year-over-year top-line growt</div>
+          <div class="news-time">11月12日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.politico.com/newsletters/politico-influence/2026/10/01/tech-industry-dunks-on-trumps-superintelligence-rebrand-01103944" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Tech industry dunks on Trump’s ‘superintelligence’ rebrand</div>
+          <div class="news-summary">Silicon Valley and its lobbyists in Washington aren’t buying President Donald Tr</div>
+          <div class="news-time">10月01日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://futurism.com/future-society/tech-labor-layoffs-ai" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Tech Workers Are in Deep, Deep Trouble</div>
+          <div class="news-summary">Add Futurism (opens Google in a new window or tab) More information Adding us as</div>
+          <div class="news-time">11月08日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/science/general/the-case-for-optimism-in-the-age-of-ai/ar-AA2iH5lp?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#0891b2;">tech</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#0891b2;">D</span>
+            <span class="news-source-name">DuckDuckGo Tech</span>
+          </div>
+          <div class="news-title">Technology has been good for us. Is AI the exception?</div>
+          <div class="news-summary">Steven Pinker on why we shouldn’t despair about AI.</div>
+          <div class="news-time">Opinion2 d</div>
+        </div>
+      </a>
+      
+    </div>
+    <div class="section-footer"><a href="tag-page/tech/">查看全部 50+ 条🔧 科技动态</a></div>
+  </div>
+  
+  <div class="tab-content " id="tabFinance">
+    <div class="news-list">
+      
+      <a class="news-item" href="https://www.gurufocus.com/news/9241023/top-financial-group-ltd-top-stock-down-32-but-still-overvalued-gf-score-53100" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">TOP Financial Group Ltd (TOP) Stock Down 3.2% but Still Overvalued -- GF Score:...</div>
+          <div class="news-summary">TOP Financial Group Ltd (TOP) shares fell 3.2% to $16.94, extending a sharp run </div>
+          <div class="news-time">13小时前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-au/money/economy/investment-bankers-warn-australia-faces-recession-like-economy-in-2027/ar-AA2iRaQW?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Investment bankers warn Australia faces recession-like economy in 2027</div>
+          <div class="news-summary">Experts have sounded the alarm about a recession-like economy in 2027 as rising </div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/general/the-stock-market-has-a-new-ai-threat-it-can-t-ignore/ar-AA2iMfBe?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">The stock market has a new AI threat it can't ignore</div>
+          <div class="news-summary">Encryption panic disrupts the stock market, and more things to know today.</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/top-stocks/if-a-stock-market-crash-is-coming-warren-buffett-would-say-to-do-this-1-thing/ar-AA2iK6G0?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">If a Stock Market Crash Is Coming, Warren Buffett Would Say to Do This 1 Thing</div>
+          <div class="news-summary">The S&P 500 just posted its third losing month in a row, with big tech stocks ta</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-4-221155314.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Stock Market Today, Dec. 4: Nvidia Stock Sinks 8% as SEC Filing Fears Spark a...</div>
+          <div class="news-summary">Nvidia shares plunged as potential SEC filing delays and disappointing OpenAI re</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/markets/crypto/articles/crypto-market-today-dec-4-223409868.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Crypto Market Today, Dec. 4: Bitcoin Crashes Below $50,000 for the First Time...</div>
+          <div class="news-summary">Bitcoin fell to new lows this year as mounting quantum security concerns and bro</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.gurufocus.com/news/9240527/tetragon-financial-group-limited-announcement-of-final-results-of-tender-offer-to-purchase-tetragon-nonvoting-shares" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Tetragon Financial Group Limited Announcement of Final Results of Tender Offer...</div>
+          <div class="news-summary">Tetragon Financial Group Limited Announcement of Final Results of Tender Offer t</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.crowdfundinsider.com/2026/12/327310-comptroller-statement-on-ffiec-final-recommendation-to-make-changes-to-the-uniform-financial-institutions-rating-system/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">...FFIEC Final Recommendation To Make Changes To The Uniform Financial...</div>
+          <div class="news-summary">WASHINGTON—Comptroller of the Currency Jonathan V. Gould issued the following st</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/markets/commodities/articles/silver-price-today-silver-falls-110902592.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Silver Price Today on December 04, 2026</div>
+          <div class="news-summary">See daily price updates, percentage changes and more about precious metals and p</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/personal-finance/banking/article/best-cd-rates-today-friday-december-4-2026-several-strong-rates-to-consider-even-up-to-5-apy-110000404.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Best CD rates today, Friday, December 4, 2026: Several strong rates to consider,...</div>
+          <div class="news-summary">Today, Friday, December 4, 2026, several competitive CD rates are available from</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/energy/articles/bp-sets-6-1b-trust-163200765.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">BP Sets Up $6.1B Trust to Strengthen Its Long-Term Financial Position</div>
+          <div class="news-summary">BP is addressing Deepwater Horizon obligations and cutting debt, actions that ma</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/markets/stocks/articles/im-financial-advisor-4-investments-170039944.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">I'm a Financial Advisor: 4 Investments I’d Personally Make Heading Into 2027</div>
+          <div class="news-summary">A financial advisor shares four investments he’d consider heading into 2027 — an</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.fox44news.com/business/press-releases/cision/20261204NY12722/tetragon-financial-group-limited-announcement-of-final-results-of-tender-offer-to-purchase-tetragon-non-voting-shares" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Tetragon Financial Group Limited Announcement of Final Results of Tender Offer...</div>
+          <div class="news-summary">LONDON, Dec. 4, 2026 /PRNewswire/ -- Tetragon today announces the final results </div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.wral.com/news/ap/20f20-el-salvadors-economy-takes-off-after-crackdown-on-gangs-but-many-are-left-behind/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">El Salvador's economy takes off after crackdown on gangs. But many are left...</div>
+          <div class="news-summary">Information about El Salvador's economy takes off after crackdown on gangs. But </div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/economy/articles/trump-says-economy-roaring-red-013005409.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Trump Says Economy Roaring at ‘Red-Hot’ Pace: ‘Too Bad the Numbers Weren’t Annou...</div>
+          <div class="news-summary">Quick Read President Trump touted the U.S. economy’s 4.3% annualized GDP growth </div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/markets/stocks/articles/paychex-payx-stock-may-40-081456183.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Paychex (PAYX) Stock May Be 40% Undervalued On Cash Flow</div>
+          <div class="news-summary">Paychex has delivered a 5 year share return that may catch income and quality fo</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/economy/the-airlines-where-premium-economy-is-the-smarter-buy-than-business-class-in-2026/ar-AA2iL8gw?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">The airlines where premium economy is the smarter buy than business class in 2026</div>
+          <div class="news-summary">Premium economy is getting much closer to what a business class product offers. </div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/economy/brazil-economy-contracts-for-first-time-since-2021-as-high-rates-bite/ar-AA2iILZc?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Brazil economy contracts for first time since 2021 as high rates bite</div>
+          <div class="news-summary">By Marcela Ayres BRASILIA, Dec 2 (Reuters) - Brazil's economy shrank in the thir</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.yahoo.com/news/politics/articles/trump-says-us-lower-interest-200658992.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Trump says he spoke with Fed Chair Warsh about strong US economy</div>
+          <div class="news-summary">WASHINGTON, Dec 3 () - US President Donald Trump said on Thursday that Federal R</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/economy/ai-boom-slowdown-to-weigh-on-us-economy-in-2027-here-s-what-wall-street-thinks/ar-AA2iIiRL?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">AI boom slowdown to weigh on US economy in 2027? Here's what Wall Street thinks</div>
+          <div class="news-summary">As the enormous investment boom in artificial intelligence begins to raise conce</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-wall-street-s-ai-trade-takes-a-turn-as-cybersecurity-stocks-surge-and-nvidia-ceo-faces-congress/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Stock Market Today, Dec. 3: Wall Street's AI Trade Takes a Turn as Cybersecurity...</div>
+          <div class="news-summary">The AI trade is taking a turn as cybersecurity stocks surge and Nvidia faces con</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-3-220555628.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Stock Market Today, Dec. 3: Cybersecurity Stocks Soar as Nvidia Faces Congress...</div>
+          <div class="news-summary">Federal encryption warnings are fueling a cybersecurity stock rally as Nvidia's </div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-01-2026" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Stock Market News, Dec. 1, 2026: Nasdaq Climbs as Markets Continue to Stabilize</div>
+          <div class="news-summary">Live updates on markets and the top finance, economics and business stories. Plu</div>
+          <div class="news-time">3天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/news/other/if-a-stock-market-crash-is-coming-warren-buffett-recommends-investors-take-these-steps-to-generate-terrific-long-term-returns/ar-AA2iHc2Q?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">If a Stock Market Crash Is Coming, Warren Buffett Recommends Investors Take These Steps to Generate Terrific Long-Term Returns</div>
+          <div class="news-summary">Buffett led Berkshire Hathaway stock to fantastic gains over six decades.</div>
+          <div class="news-time">3天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/news/other/if-a-stock-market-crash-is-coming-warren-buffett-recommends-investors-take-these-steps-to-generate-terrific-long-term-returns/ar-AA2iHc2Q?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">If a Stock Market Crash Is Coming, Warren Buffett Recommends Investors Take These Steps to Generate Terrific Long-Term Returns</div>
+          <div class="news-summary">Buffett led Berkshire Hathaway stock to fantastic gains over six decades.</div>
+          <div class="news-time">3天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/news/other/here-are-the-2027-stock-market-predictions-from-all-of-wall-streets-top-banks/ss-AA2iHlIw?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Here are the 2027 stock market predictions from all of Wall Street's top banks</div>
+          <div class="news-summary">Wall Street is feeling upbeat about stocks heading into 2027, with the average a</div>
+          <div class="news-time">3天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/economy/south-africa-s-economy-returns-to-growth-in-third-quarter-led-by-finance/ar-AA2iCBUs?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">South Africa's economy returns to growth in third quarter, led by finance</div>
+          <div class="news-summary">By Kopano Gumbi PRETORIA, Dec 1 (Reuters) - South Africa's economy returned to m</div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/economy/canada-s-economy-grows-stronger-than-expected-2-2/ar-AA2ixXRm?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Canada’s economy grows stronger-than-expected 2.2%</div>
+          <div class="news-summary">Canada’s economy was more resilient that expected in the last quarter as househo</div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/general/a-quiet-stock-market-indicator-tracking-smart-money-says-avoid-buying-the-dip-in-ai-stocks/ar-AA2iyGfw?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">A quiet stock market indicator tracking 'smart money' says avoid buying the dip in AI stocks</div>
+          <div class="news-summary">The Smart Money Index, a gauge of institutional investor flows, is still falling</div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.cnbc.com/world-economy/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">World Economy</div>
+          <div class="news-summary">Latest news and headlines around the world related to the state of the global ec</div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-rise-as-ai-trade-rebounds-jensen-huang-testifies-in-dc-194654792.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Stock market today: Legendary investor Warren Buffett dies at age 96</div>
+          <div class="news-summary">US stocks rose on Tuesday as Nvidia CEO Jensen Huang faced questioning by lawmak</div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/news/other/if-a-stock-market-crash-is-coming-warren-buffett-says-this-is-the-mistake-to-avoid/ar-AA2iAp3q?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">If a Stock Market Crash Is Coming, Warren Buffett Says This Is the Mistake to Avoid</div>
+          <div class="news-summary">Avoiding this mistake will help you capitalize on more opportunities in a market</div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-rally-ai-caution-nvidia-ceo-jensen-huang-congress/card/did-the-stock-market-just-put-in-another-v-shaped-bottom--TaGFhIGkE9bEmj2g497N" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Did the stock market just put in another ‘V-shaped’ bottom?</div>
+          <div class="news-summary">The stock market looks to have just put in another "V-shaped" bottom, as the bel</div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/top-stocks/bill-ackman-makes-bold-stock-market-prediction-for-december/ar-AA2izFFd?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Bill Ackman makes bold stock market prediction for December</div>
+          <div class="news-summary">The billionaire investor sees a major buying opportunity as hedge funds cut thei</div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/top-stocks/stock-market-today-major-indexes-rise-as-market-looks-to-add-to-last-week-s-big-gains-anthropic-shares-surge/ar-AA2iyhAu?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Stock market today: Nasdaq, S&P 500 jump as market adds to last week’s big gains amid AI rally; Anthropic shares surge</div>
+          <div class="news-summary">Stock futures are rising Monday morning as the market looks to wrap up a volatil</div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/economy/why-has-the-stock-market-s-most-famous-predictor-failed/ar-AA2iS7GA?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Why has the stock market’s most famous predictor failed?</div>
+          <div class="news-summary">The market might not be as overvalued as we thought, but it’s not all good news </div>
+          <div class="news-time">11月28日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.ntdtv.com/gb/2026/11/26/a104153819.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">股市跌太惨！韩国财经女主播解说时当场落泪（视频）</div>
+          <div class="news-summary">【新唐人北京时间2026年11月26日讯】11月25日下午，韩国一位财经女主播在电视直播讲解股票走势时，面对三星股票惨烈跌势，当场 哽咽落泪 ，说不出话来，短短</div>
+          <div class="news-time">11月27日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-au/money/economy/oecd-lifts-global-growth-forecasts-as-economy-weathers-energy-shock/ar-AA2iRv6a?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">OECD lifts global growth forecasts as economy weathers energy shock</div>
+          <div class="news-summary">By Leigh Thomas PARIS, Dec 4 (Reuters) - The global economy has proved more resi</div>
+          <div class="news-time">11月27日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/top-stocks/fed-interest-rate-outlook-set-to-test-us-stock-market-s-rebound/ar-AA2iRhX4?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Fed interest rate outlook set to test US stock market's rebound</div>
+          <div class="news-summary">By Lewis Krauskopf NEW YORK, Dec 4 (Reuters) - The US stock market's tentative r</div>
+          <div class="news-time">11月26日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/news/other/us-economy-grew-faster-last-quarter-than-initially-reported/ar-AA2icsjq?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">US economy grew faster last quarter than initially reported</div>
+          <div class="news-summary">The US economy boomed last quarter, growing at an annualized rate of 4.3%, the C</div>
+          <div class="news-time">11月26日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.cnbc.com/world-economy/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">World Economy</div>
+          <div class="news-summary">Latest news and headlines around the world related to the state of the global ec</div>
+          <div class="news-time">11月25日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.sina.com.cn/jjxw/2026-11-20/doc-inizitcq4076996.shtml" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">每经记者｜卢祥勇 每经编辑｜张锦河</div>
+          <div class="news-summary">11月20日，韩国KOSPI指数开盘下跌4.08%，SK海力士跌逾6%，三星电子跌逾4%。日经225指数开盘下跌1.50%报58551.56点。 随后，韩国股市</div>
+          <div class="news-time">11月20日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.sina.com.cn/stock/y/2026-11-20/doc-inizitct0464104.shtml" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">四大证券报头版头条内容精华摘要_2026年11月20日_财经新闻</div>
+          <div class="news-summary">11月19日，商务部新闻发言人何亚东在商务部例行新闻发布会上表示，今年以来，我国消费市场规模继续稳步扩大；“双十一”购物车扩容向新，消费边界不断拓展。针对有关“</div>
+          <div class="news-time">11月20日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/top-stocks/fed-interest-rate-outlook-set-to-test-us-stock-market-s-rebound/ar-AA2iRhX4?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Fed interest rate outlook set to test US stock market's rebound</div>
+          <div class="news-summary">By Lewis Krauskopf NEW YORK, Dec 4 (Reuters) - The US stock market's tentative r</div>
+          <div class="news-time">11月19日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/top-stocks/stock-market-today-dow-slips-after-7-days-of-gains-nasdaq-rises-as-nvidia-ceo-huang-testifies-in-senate-bitcoin-plunges-on-cybersecurity-fears/ar-AA2iNlB2?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Stock market today: Dow slips after 7 days of gains, Nasdaq rises as Nvidia CEO Huang testifies in Senate; Bitcoin plunges on cybersecurity fears</div>
+          <div class="news-summary">Major stock indexes are mixed in early-afternoon trading Thursday as investors m</div>
+          <div class="news-time">11月19日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.sina.com.cn/headline/2026-10-16/doc-inivkncw1438054.shtml" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">今日国际国内财经新闻精华摘要｜2026年10月16日</div>
+          <div class="news-summary">全球燃油价格出现飙升态势，国际能源署成员国周四在理事会关于能源市场与安全的官方声明中表示，各方同意尽快释放超过2000万桶柴油储备 [1] 。 地缘政治层面，当</div>
+          <div class="news-time">10月16日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.pewresearch.org/politics/2026/10/08/economy-ranks-as-top-issue-in-midterms-for-all-voters-but-partisans-differ-over-the-importance-of-other-issues/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">Economy Ranks as Top Issue in Midterms for All Voters – But Partisans Differ Over the Importance of Other Issues</div>
+          <div class="news-summary">The economy is the dominant issue for midterm voters in this fall’s congressiona</div>
+          <div class="news-time">10月08日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/news/other/us-economy-lost-jobs-again-in-november-adding-to-trump-era-economic-woes/ar-AA2iRKxn?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">U.S. economy lost jobs again in November, adding to Trump-era economic woes</div>
+          <div class="news-summary">The economy has added 893,000 jobs over Donald Trump’s 23-month second term. Ove</div>
+          <div class="news-time">Opinion4 h</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://mises.org/mises-wire/global-financial-system-not-free-market-capitalism" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">The Global Financial System is Not Free Market Capitalism</div>
+          <div class="news-summary">It should go without saying that a financial system that is dominated by central</div>
+          <div class="news-time">Opinion17 </div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/money/economy/us-economy-lost-jobs-again-in-november-adding-to-trump-era-economic-woes/ar-AA2iRKxn?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#059669;">finance</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#059669;">D</span>
+            <span class="news-source-name">DuckDuckGo Finance</span>
+          </div>
+          <div class="news-title">US economy lost jobs again in November, adding to Trump-era economic woes</div>
+          <div class="news-summary">The economy has added 893,000 jobs over Donald Trump’s 23-month second term. Ove</div>
+          <div class="news-time">Opinion12 </div>
+        </div>
+      </a>
+      
+    </div>
+    <div class="section-footer"><a href="tag-page/finance/">查看全部 50+ 条💰 财经要闻</a></div>
+  </div>
+  
+  <div class="tab-content " id="tabVideo">
+    <div class="news-list">
+      
+      <a class="news-item" href="https://www.movieguide.org/news-articles/oxfords-2026-word-of-the-year-sounds-alarm-on-ai-propaganda.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Oxford's 2026 Word of the Year Sounds Alarm on AI Propaganda</div>
+          <div class="news-summary">Oxford University Press has named slopaganda its Word of the Year for 2026, putt</div>
+          <div class="news-time">13小时前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-in/technology/tech-companies/explained-amazon-is-taking-on-openai-and-nvidia-at-the-same-time-with-one-big-ai-strategy/ar-AA2iPXxu?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Explained: Amazon is taking on OpenAI and Nvidia at the same time with one big AI strategy</div>
+          <div class="news-summary">Amazon has launched Ergo, a new AI model aimed at enhancing software development</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://investorplace.com/2026/12/5-ai-stocks-to-buy-now-how-4-experts-would-split-100000/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">5 AI Stocks to Buy Now: How 4 Experts Would Split $100,000</div>
+          <div class="news-summary">Four InvestorPlace analysts picked five AI stocks, split a hypothetical $100,000</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.forbes.com/sites/dougmelville/2026/12/04/meet-the-woman-behind-emma-ai-courtney-goffney-shes-much-smarter-than-her-avatar/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Meet The Woman Behind Emma AI, Courtney Goffney. She’s Much Smarter Than Her Ava...</div>
+          <div class="news-summary">Courtney Goffney is the real woman behind Emma, a lifelike AI avatar by Nuance L</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.wealthmanagement.com/artificial-intelligence/views-from-6-320-ai-won-t-replace-financial-advisors-it-could-make-them-more-human" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Views from 6,230: How AI Can Transform Wealth Management</div>
+          <div class="news-summary">Matt Halloran explains why advisors underuse AI and how integrated data tools ca</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://tech.yahoo.com/ai/articles/ai-very-core-very-unoriginal-215302840.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">AI, At Its Very Core, Is Very Unoriginal</div>
+          <div class="news-summary">AI may be good at assembling and re-assembling existing topics and ideas, but co</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.beckershospitalreview.com/hospital-management-administration/92-hospital-and-health-system-cmios-and-cnios-to-know-2026/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">92 hospital and health system CMIOs and CNIOs to know | 2026 - Becker's Hospital...</div>
+          <div class="news-summary">CMIOs and CNIOs sit at the intersection of clinical care and technology, guiding</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.gurufocus.com/news/9240800/akamai-technologies-akam-valuation-review-is-the-stock-fairly-priced-at-10882" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Akamai Technologies (AKAM) Valuation Review: Is the Stock Fairly Priced at...</div>
+          <div class="news-summary">Shares of Akamai Technologies Inc (AKAM) closed at $108.82, up 7.28% on the day,</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/technology/ai/articles/trump-heads-tsmc-arizona-plant-141358660.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Trump Heads to TSMC’s Arizona Plant Today. Taiwan Semiconductor Slides 3% as a R...</div>
+          <div class="news-summary">While the president celebrates a $265 billion bet on American chipmaking in Phoe</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.etftrends.com/artificial-intelligence-content-hub/next-phase-ai-robotics-2027/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">What the Next Phase of AI Robotics Looks Like in 2027</div>
+          <div class="news-summary">Case Western Reserve University professor and ROBO Global Indexes strategic advi</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/markets/stocks/articles/amd-stock-buy-now-182502535.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Is AMD Stock a Buy Right Now?</div>
+          <div class="news-summary">AMD's recent stock correction does not align with its strengthening business fun</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.yahoo.com/entertainment/celebrity/articles/lil-wayne-targeted-disturbing-ai-174211504.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Lil Wayne Targeted by Disturbing AI Health Hoax</div>
+          <div class="news-summary">Lil Wayne has become the target of a disturbing AI-generated health hoax after a</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.forbes.com/sites/dougmelville/2026/12/04/meet-the-woman-behind-emma-ai-courtney-goffney-shes-much-smarter-than-her-avatar/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Meet The Woman Behind Emma AI, Courtney Goffney. She’s Much Smarter Than Her Ava...</div>
+          <div class="news-summary">Courtney Goffney is the real woman behind Emma, a lifelike AI avatar by Nuance L</div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.cleveland.com/metro/2026/12/what-you-agree-to-when-you-connect-your-security-cameras-to-elyria-police.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">What Elyria residents and businesses agree to when they share security camera...</div>
+          <div class="news-summary">Elyria's private-camera program offers two levels of participation. Here's what </div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://tech.yahoo.com/wearables/articles/paralyzed-neuralink-patient-plays-grand-184645992.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Paralyzed Neuralink Patient Plays Grand Theft Auto VI Using Nothing but His...</div>
+          <div class="news-summary">Neuralink trial participant Billy controlled GTA VI with his mind alone, a real </div>
+          <div class="news-time">1天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.newspressnow.com/news/national_news/business/revenue-orchestration-platforms-explained-how-ai-is-reshaping-revops/article_08ab0a37-bc25-522f-81d4-6a4205929d5e.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Revenue orchestration platforms, explained: How AI is reshaping RevOps</div>
+          <div class="news-summary">Salesloft reports that revenue orchestration platforms (ROPs) leverage AI to uni</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://epicstream.com/article/where-to-watch-yeh-prem-mol-liya" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Where to Watch Yeh Prem Mol Liya Online: Streaming Guide</div>
+          <div class="news-summary">Find out where to watch Yeh Prem Mol Liya online, including its expected Prime V</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.newspressnow.com/news/national_news/business/revenue-orchestration-platforms-explained-how-ai-is-reshaping-revops/article_08ab0a37-bc25-522f-81d4-6a4205929d5e.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Revenue orchestration platforms, explained: How AI is reshaping RevOps</div>
+          <div class="news-summary">Salesloft reports that revenue orchestration platforms (ROPs) leverage AI to uni</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://people.com/trinity-netflix-ending-explained-12323090" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">‘Trinity’ Ending Explained: Do Preston and Katherine Prevent World War III?</div>
+          <div class="news-summary">‘Trinity,’ which came to Netflix on Dec. 1, stars Gugu Mbatha-Raw and Richard Ma</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.digitaltrends.com/phones/samsung-galaxy-s26-fe-review/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Samsung Galaxy S26 FE review: I’m torn between its reliable charm and a safe, re...</div>
+          <div class="news-summary">The Galaxy S26 FE reuses the S25 FE’s display, cameras and battery, adds a more </div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://tech.yahoo.com/apps/articles/14-tech-gifts-family-actually-222546522.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">14 tech gifts your family will actually use + Lenovo PC giveaway</div>
+          <div class="news-summary">This is the gift list for everybody: the kids, the teens, the parents running th</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://tech.yahoo.com/gaming/articles/gadget-show-podcast-gta-6-165923273.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">The Gadget Show podcast – GTA 6 review, weirdest gadgets of 2026, and the best g...</div>
+          <div class="news-summary">T3 and The Gadget Show bring you a weekly dose of tech chat</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.yahoo.com/entertainment/music/articles/taylor-swift-says-fighting-ai-103414342.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Taylor Swift Says Fighting AI Misinformation Is Like Playing ‘Whack-a-Mole’</div>
+          <div class="news-summary">Taylor Swift is speaking out about the growing impact of artificial intelligence</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/markets/stocks/articles/coreweave-crwv-stock-trades-discount-141154654.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">CoreWeave (CRWV) Stock Trades At A Discount To AI Rivals</div>
+          <div class="news-summary">CoreWeave has swung sharply in recent months, with the stock rebounding over the</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/technology/ai/articles/netskope-ntsk-really-adding-cloud-131554402.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">What Is Netskope (NTSK) Really Adding With Its New Cloud And AI Security Launch?</div>
+          <div class="news-summary">Netskope (NasdaqGS:NTSK) introduced Netskope One SSE for AWS and Skylight AI Gua</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/news/cpa-australia-warns-against-unsolicited-142546113.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">CPA Australia warns against unsolicited AI-generated superannuation calls</div>
+          <div class="news-summary">The warning follows ASIC concerns about automated bots making unsolicited calls </div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/markets/crypto/article/elon-musk-just-perfectly-explained-why-bitcoin-prices-have-plunged-101006041.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Elon Musk just perfectly explained why bitcoin prices have plunged</div>
+          <div class="news-summary">Bitcoin prices continue to be under major pressure.</div>
+          <div class="news-time">2天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.sportingnews.com/us/soccer/news/manager-challenge-soccer-replay-review-fvs-replace-var/f2847959ce4ace945594c559" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">How does a manager challenge work in soccer? Explaining new replay review system...</div>
+          <div class="news-summary">As criticisms of VAR continue to mount., a new replay review system has been dev</div>
+          <div class="news-time">3天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.zdnet.com/article/best-headphones/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">The best headphones and earbuds of 2026: Expert tested and reviewed - ZDNET</div>
+          <div class="news-summary">From everyday wireless headphones to open-ear earbuds fit for exercising, these </div>
+          <div class="news-time">3天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.local3news.com/local-news/what-the-tech-gadgets-for-creators/article_df721042-1ac1-4924-b2b6-bd4b00fe81ae.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">WHAT THE TECH? Gadgets for creators</div>
+          <div class="news-summary">If someone on your Christmas list dreams of launching a YouTube channel, startin</div>
+          <div class="news-time">3天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.sportingnews.com/us/soccer/news/manager-challenge-soccer-replay-review-fvs-replace-var/f2847959ce4ace945594c559" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">How does a manager challenge work in soccer? Explaining new replay review system...</div>
+          <div class="news-summary">As criticisms of VAR continue to mount., a new replay review system has been dev</div>
+          <div class="news-time">4天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://natlawreview.com/article/2026-year-review-video-privacy-protection-act-litigation-trends" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">2026 Year in Review: Video Privacy Protection Act Litigation Trends</div>
+          <div class="news-summary">Nearly four decades after its enactment, the federal Video Privacy Protection Ac</div>
+          <div class="news-time">5天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.krgv.com/news/brownsville-isd-football-teams-gain-edge-with-new-video-review-system/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Brownsville ISD football teams gain edge with new video review system</div>
+          <div class="news-summary">Brownsville ISD football programs implement the new ANSRS video technology syste</div>
+          <div class="news-time">6天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.krgv.com/news/brownsville-isd-football-teams-gain-edge-with-new-video-review-system/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Brownsville ISD football teams gain edge with new video review system</div>
+          <div class="news-summary">Brownsville ISD football programs implement the new ANSRS video technology syste</div>
+          <div class="news-time">6天前</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.techrepublic.com/article/news-google-humanitys-first-exam-ai-benchmark/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Google Humanity’s First Exam AI Benchmark Explained</div>
+          <div class="news-summary">Google's Humanity's First Exam tests AI reliability across 544 prompts. See the </div>
+          <div class="news-time">11月28日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-gb/technology/artificial-intelligence/explained-should-you-use-an-ai-website-builder-a-system-like-wordpress-or-a-web-designer/ar-AA2idIXo?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Explained: Should you use an AI website builder, a system like WordPress, or a web designer?</div>
+          <div class="news-summary">What does a small business actually need to get online?</div>
+          <div class="news-time">11月26日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.msn.com/en-us/news/other/ai-explained-how-bmw-uses-ai-for-manufacturing/ar-AA2i9gRc?ocid=BingNewsVerp" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">AI Explained: How BMW uses AI for manufacturing</div>
+          <div class="news-summary">Paul Sinanian joins us to talk about how the company has global guidance in plac</div>
+          <div class="news-time">11月25日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.reuters.com/sports/tennis/wimbledon-introduce-video-review-technology-2026-03-21/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Wimbledon tennis tournament to introduce video review technology</div>
+          <div class="news-summary">March 21 (Reuters) - Wimbledon will introduce video review technology this year </div>
+          <div class="news-time">03月21日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.reuters.com/sports/tennis/wimbledon-introduce-video-review-technology-2026-03-21/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Wimbledon tennis tournament to introduce video review technology</div>
+          <div class="news-summary">March 21 (Reuters) - Wimbledon will introduce video review technology this year </div>
+          <div class="news-time">03月21日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.reuters.com/sports/tennis/wimbledon-introduce-video-review-technology-2026-03-21/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Wimbledon tennis tournament to introduce video review technology</div>
+          <div class="news-summary">March 21 (Reuters) - Wimbledon will introduce video review technology this year </div>
+          <div class="news-time">03月21日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/news/mit-technology-review-announces-2026-180900951.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">MIT Technology Review Announces the 2026 list of 10 Breakthrough Technologies</div>
+          <div class="news-summary">CAMBRIDGE, Mass., Jan. 12, 2026 /PRNewswire/ -- MIT Technology Review today rele</div>
+          <div class="news-time">01月12日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/news/mit-technology-review-announces-2026-180900951.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">MIT Technology Review Announces the 2026 list of 10 Breakthrough Technologies</div>
+          <div class="news-summary">CAMBRIDGE, Mass., Jan. 12, 2026 /PRNewswire/ -- MIT Technology Review today rele</div>
+          <div class="news-time">01月12日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.businessinsider.com/tech-memo-meta-scale-ai-investment-mark-zuckerberg-2025-6" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">The controversy swirling around Scale AI, explained</div>
+          <div class="news-summary">You're currently following this author! Click to unsubscribe from email alerts. </div>
+          <div class="news-time">06月27日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.pymnts.com/news/artificial-intelligence/2025/ai-explained-what-businesses-need-to-know-for-enterprise-ai-adoption/" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">AI Explained: What Businesses Need to Know for Enterprise AI Adoption</div>
+          <div class="news-summary">Consumer AI refers to AI tools like ChatGPT that are used for personal purposes.</div>
+          <div class="news-time">04月21日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/news/mit-technology-review-releases-2025-152200923.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">MIT Technology Review Releases the 2025 list of 10 Breakthrough Technologies</div>
+          <div class="news-summary">CAMBRIDGE, Mass., Jan. 6, 2025 /PRNewswire/ -- MIT Technology Review is excited </div>
+          <div class="news-time">01月06日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/news/mit-technology-review-releases-2025-152200923.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">MIT Technology Review Releases the 2025 list of 10 Breakthrough Technologies</div>
+          <div class="news-summary">CAMBRIDGE, Mass., Jan. 6, 2025 /PRNewswire/ -- MIT Technology Review is excited </div>
+          <div class="news-time">01月06日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://finance.yahoo.com/news/mit-technology-review-releases-2025-152200923.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">MIT Technology Review Releases the 2025 list of 10 Breakthrough Technologies</div>
+          <div class="news-summary">CAMBRIDGE, Mass., Jan. 6, 2025 /PRNewswire/ -- MIT Technology Review is excited </div>
+          <div class="news-time">01月06日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.nbcnews.com/tech/internet/marques-brownlee-youtube-mkbhd-apologizes-speeding-controversy-rcna180008" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Top YouTube tech reviewer apologizes for speeding</div>
+          <div class="news-summary">The most-followed tech review influencer on YouTube apologized after viewers cau</div>
+          <div class="news-time">11月13日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.nbcnews.com/tech/internet/marques-brownlee-youtube-mkbhd-apologizes-speeding-controversy-rcna180008" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">Top YouTube tech reviewer apologizes for speeding</div>
+          <div class="news-summary">The most-followed tech review influencer on YouTube apologized after viewers cau</div>
+          <div class="news-time">11月13日 00:00</div>
+        </div>
+      </a>
+      
+      <a class="news-item" href="https://www.nytimes.com/video/opinion/100000011326355/the-ai-debt-pile-explained.html" target="_blank" rel="noopener">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);">
+          <span class="list-tag" style="background:#e11d48;">video</span>
+        </div>
+        <div class="news-content">
+          <div class="news-source">
+            <span class="news-source-icon" style="background:#e11d48;">D</span>
+            <span class="news-source-name">DuckDuckGo Video</span>
+          </div>
+          <div class="news-title">The A.I. Debt Pile, Explained</div>
+          <div class="news-summary">The A.I. boom is running on debt. And some of the money funding this boom comes </div>
+          <div class="news-time">Opinion17 </div>
+        </div>
+      </a>
+      
+    </div>
+    <div class="section-footer"><a href="tag-page/video/">查看全部 50+ 条▶ 热门视频</a></div>
+  </div>
+  
+
+</main>
+
+<footer class="footer">
+  <p>🌐 全球AI·科技·财经动态 — 智能聚合 · 每日更新</p>
+  <p style="margin-top:2px;">数据来源：36氪 · InfoQ · 开源中国 · Bloomberg · Reuters · YouTube · 及更多</p>
+  <p style="margin-top:10px;font-size:11px;color:rgba(255,255,255,0.2);">内容仅供学习参考 · 点击跳转至原始来源</p>
+</footer>
+
+<script>
+// Tab switching
+(function() {
+  var btns = document.querySelectorAll('.tab-btn');
+  var more = document.querySelector('.tab-more');
+  var tabKeys = ['ai','tech','finance','video'];
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btns.forEach(function(b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      var tab = this.dataset.tab;
+      document.querySelectorAll('.tab-content').forEach(function(c) {
+        c.classList.toggle('active', c.id === 'tab' + tab.charAt(0).toUpperCase() + tab.slice(1));
+      });
+      more.href = 'tag-page/' + tab + '/';
+      this.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    });
+  });
+})();
+</script>
+</body>
+</html>
